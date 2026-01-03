@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tere & Jorge | 16.05.2026</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Manrope:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg: #F4F2EE;
+            --surface: #FFFFFF;
+            --surface2: #ECEAE6;
+            --text: #111111;
+            --muted: #6A6A6A;
+            --line: rgba(17,17,17,.12);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        p, span, li {
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Nav */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(244, 242, 238, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem 0;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+        }
+
+        .nav-inner::-webkit-scrollbar { display: none; }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin: 0 1rem;
+            transition: var(--transition);
+            opacity: 0.6;
+        }
+
+        .nav-link:hover { opacity: 1; }
+
+        /* Hero */
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .save-the-date {
+            font-size: 1rem;
+            letter-spacing: 0.4em;
+            margin-bottom: 2rem;
+            color: var(--muted);
+        }
+
+        .names {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            line-height: 1;
+        }
+
+        .hero-details {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-schedule {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .rsvp-deadline {
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            color: var(--text);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 1rem 2.5rem;
+            background: var(--text);
+            color: #FFF;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.8rem;
+            transition: var(--transition);
+            border: 1px solid var(--text);
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--text);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            padding: 0.8rem 1.5rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .section-header i {
+            stroke-width: 1.5px;
+        }
+
+        /* Countdown */
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .count-box {
+            background: var(--surface);
+            padding: 2rem 1rem;
+            text-align: center;
+            border: 1px solid var(--line);
+        }
+
+        .count-num {
+            display: block;
+            font-size: 2.5rem;
+            font-family: 'Manrope';
+            font-weight: 300;
+        }
+
+        .count-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* Essential Cards */
+        .essentials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .essential-card {
+            background: var(--surface);
+            padding: 2.5rem;
+            border: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .essential-card h3 { font-size: 0.9rem; }
+        .essential-card p { font-size: 0.95rem; color: var(--muted); }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: var(--line);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: -2.35rem;
+            top: 0.5rem;
+            width: 10px;
+            height: 10px;
+            background: var(--text);
+            border-radius: 50%;
+        }
+
+        .timeline-content {
+            background: var(--surface);
+            padding: 2rem;
+            border: 1px solid var(--line);
+        }
+
+        .timeline-time {
+            font-size: 0.8rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* Ubicacion Layout */
+        .location-split {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .location-img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.05);
+            border: 1px solid var(--line);
+        }
+
+        /* FAQ */
+        .faq-item {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .faq-trigger {
+            width: 100%;
+            padding: 1.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            font-family: 'Inter';
+            font-size: 1rem;
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .faq-item.active .faq-content {
+            max-height: 200px;
+            padding-bottom: 1.5rem;
+        }
+
+        /* Copy Button Animation */
+        .copy-toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--text);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            font-size: 0.8rem;
+            z-index: 2000;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .location-split { grid-template-columns: 1fr; gap: 2rem; }
+            .location-img { height: 300px; order: -1; }
+            .hero { height: auto; padding: 8rem 0; }
+            .names { font-size: 3.5rem; }
+            .countdown-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="#inicio" class="nav-link">Inicio</a>
+            <a href="#itinerario" class="nav-link">Itinerario</a>
+            <a href="#ubicacion" class="nav-link">Ubicación</a>
+            <a href="#rsvp" class="nav-link">RSVP</a>
+            <a href="#hospedaje" class="nav-link">Hospedaje</a>
+            <a href="#transporte" class="nav-link">Transporte</a>
+            <a href="#regalos" class="nav-link">Regalos</a>
+            <a href="#faq" class="nav-link">FAQ</a>
+        </div>
+    </nav>
+
+    <header class="hero" id="inicio">
+        <div class="container">
+            <span class="save-the-date">SAVE THE DATE</span>
+            <h1 class="names">Tere & Jorge</h1>
+            <p class="hero-details">Sábado, 16 mayo 2026 · Ensenada, Baja California</p>
+            <p class="hero-schedule">Ceremonia 5:00 PM · Recepción 7:00 PM · Cierre 11:00 PM</p>
+            <p class="rsvp-deadline">RSVP antes del 21 febrero 2026</p>
+            <a href="#rsvp" class="btn">Confirmar asistencia</a>
+        </div>
+    </header>
+
+    <section id="countdown">
+        <div class="container">
+            <div class="section-header" style="justify-content: center; text-align: center;">
+                <h2>¡Faltan solo…!</h2>
+            </div>
+            <div class="countdown-grid" id="timer">
+                <div class="count-box"><span class="count-num" id="days">00</span><span class="count-label">Días</span></div>
+                <div class="count-box"><span class="count-num" id="hours">00</span><span class="count-label">Horas</span></div>
+                <div class="count-box"><span class="count-num" id="minutes">00</span><span class="count-label">Min</span></div>
+                <div class="count-box"><span class="count-num" id="seconds">00</span><span class="count-label">Seg</span></div>
+            </div>
+            <p style="text-align: center; color: var(--muted); font-size: 0.8rem;">16 mayo 2026 · 5:00 PM (hora local Ensenada)</p>
+        </div>
+    </section>
+
+    <section id="esencial">
+        <div class="container">
+            <div class="section-header">
+                <i data-lucide="info"></i>
+                <h2>Lo Esencial</h2>
+            </div>
+            <div class="essentials-grid">
+                <div class="essential-card">
+                    <h3>Lugar</h3>
+                    <p>El Cielo Resort, Ensenada.</p>
+                </div>
+                <div class="essential-card">
+                    <h3>Dress Code</h3>
+                    <p>Formal.</p>
+                </div>
+                <div class="essential-card">
+                    <h3>Clima</h3>
+                    <p>Noche fresca: Máx 23°C / Mín 12°C.</p>
+                </div>
+                <div class="essential-card">
+                    <h3>Aeropuerto</h3>
+                    <p>TIJ (Tijuana) es la mejor opción.</p>
+                </div>
+                <div class="essential-card">
+                    <h3>RSVP</h3>
+                    <p>Límite 21 febrero 2026.</p>
+                </div>
+                <div class="essential-card">
+                    <h3>Fin del evento</h3>
+                    <p>11:00 PM por políticas del hotel.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="itinerario">
+        <div class="container">
+            <div class="section-header">
+                <i data-lucide="calendar"></i>
+                <h2>Itinerario</h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-time">5:00 PM</span>
+                        <h3>Ceremonia Religiosa</h3>
+                        <p>Capilla de Nuestra Señora de los Milagros (dentro de El Cielo Resort)</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-time">7:00 PM</span>
+                        <h3>Recepción</h3>
+                        <p>El Cielo Resort — Banquete y celebración.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-time">11:00 PM</span>
+                        <h3>Cierre del Evento</h3>
+                        <p>Agradecemos su puntualidad por políticas de ruido del hotel.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-time">Adicional</span>
+                        <h3>Evento adicional</h3>
+                        <p>Por confirmar próximamente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ubicacion">
+        <div class="container">
+            <div class="location-split">
+                <div>
+                    <div class="section-header">
+                        <i data-lucide="map-pin"></i>
+                        <h2>Ubicación</h2>
+                    </div>
+                    <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">El Cielo Resort</h3>
+                    <p style="margin-bottom: 2rem; color: var(--muted);">Carretera Guadalupe-Ensenada Km 7.5, Valle de Guadalupe, 22750 Ensenada, B.C.</p>
+                    <p style="margin-bottom: 2rem; font-size: 0.9rem; border-left: 2px solid var(--text); padding-left: 1rem;">
+                        Ceremonia y recepción se realizan dentro de las instalaciones de El Cielo Resort.
+                    </p>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <a href="https://maps.app.goo.gl/k5f8nUipEwM5yb4L9" target="_blank" class="btn">Abrir en Google Maps</a>
+                        <button class="btn btn-outline" onclick="copyText('Carretera Guadalupe-Ensenada Km 7.5, Valle de Guadalupe, 22750 Ensenada, B.C.')">Copiar dirección</button>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1560344820-1430932338f0?q=80&w=1200" alt="El Cielo Resort" class="location-img">
+            </div>
+        </div>
+    </section>
+
+    <section id="rsvp">
+        <div class="container" style="max-width: 800px; text-align: center;">
+            <div class="section-header" style="justify-content: center;">
+                <i data-lucide="check-circle"></i>
+                <h2>Confirmar Asistencia</h2>
+            </div>
+            <p style="margin-bottom: 2rem;">Límite para confirmar: <strong>21 de febrero de 2026</strong></p>
+            <div style="background: var(--surface2); padding: 3rem; border: 1px solid var(--line); margin-bottom: 2rem;">
+                <p style="font-size: 0.9rem; margin-bottom: 2rem; color: var(--muted);">
+                    Favor de registrarse por familia, indicando el total de asistentes y sus nombres. 
+                    Acompañantes y niños solo si están contemplados en su invitación física o digital.
+                </p>
+                <!-- Embed Placeholder -->
+                <div style="background: #EEE; height: 300px; display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; border: 1px dashed #AAA;">
+                    <p style="color: #666;">[PEGAR_LINK_FORM_AQUI]</p>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <a href="#" class="btn">Abrir Formulario en nueva pestaña</a>
+                    <a href="https://wa.me/524494361031" class="btn btn-outline">WhatsApp: +52 449 436 1031</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="hospedaje">
+        <div class="container">
+            <div class="section-header">
+                <i data-lucide="hotel"></i>
+                <h2>Hospedaje</h2>
+            </div>
+            <div style="background: var(--surface); padding: 3rem; border: 1px solid var(--line);">
+                <h3 style="margin-bottom: 1rem;">El Cielo Resort</h3>
+                <p style="margin-bottom: 1rem; color: var(--muted);">Recomendamos hospedarse del 15 al 17 de mayo para disfrutar el evento sin preocupaciones.</p>
+                <ul style="list-style: none; margin-bottom: 2rem; font-size: 0.9rem;">
+                    <li style="margin-bottom: 0.5rem;">— Check-in: 3:00 PM</li>
+                    <li style="margin-bottom: 0.5rem;">— Check-out: 12:00 PM</li>
+                </ul>
+                <a href="https://reservation.mirai.com/XMAS/reservation/miraiFrontDispatcher.htm?lang=es&idtokenprovider=100377522&currency=USD&clientCode=TJ1&checkin=15%2F05%2F2026&nights=1&parties=W3siYWR1bHRzIjoyLCJjaGlsZHJlbiI6W119XQ==#url=true" target="_blank" class="btn">Reservar con tarifa especial</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="transporte">
+        <div class="container">
+            <div class="section-header">
+                <i data-lucide="car"></i>
+                <h2>Transporte</h2>
+            </div>
+            <div class="essentials-grid">
+                <div class="essential-card">
+                    <h3>Aeropuerto</h3>
+                    <p>Vuelo a Tijuana (TIJ). El resort está a aprox. 1.5 horas en auto.</p>
+                </div>
+                <div class="essential-card">
+                    <h3>Traslados</h3>
+                    <p>No contamos con shuttle. Sugerimos contratar <strong>Lomas Travel</strong> o rentar un auto.</p>
+                </div>
+                <div class="essential-card">
+                    <h3>Estacionamiento</h3>
+                    <p>El hotel incluye 1 cajón de estacionamiento por habitación reservada.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="regalos">
+        <div class="container" style="max-width: 600px;">
+            <div class="section-header" style="justify-content: center;">
+                <i data-lucide="gift"></i>
+                <h2>Mesa de Regalos</h2>
+            </div>
+            <div style="background: var(--surface); padding: 3rem; border: 1px solid var(--line); text-align: center;">
+                <p style="margin-bottom: 2rem; color: var(--muted);">Su presencia es nuestro mejor regalo. Si desean tener un detalle con nosotros:</p>
+                <div style="text-align: left; margin-bottom: 2rem; padding: 1.5rem; background: var(--bg);">
+                    <p style="font-size: 0.7rem; text-transform: uppercase; color: var(--muted);">Nombre</p>
+                    <p style="font-weight: 500; margin-bottom: 1rem;">MARIA TERESA DEL PERAL GONZALEZ</p>
+                    <p style="font-size: 0.7rem; text-transform: uppercase; color: var(--muted);">CLABE</p>
+                    <p style="font-family: monospace; font-size: 1.1rem;">014010606144953176</p>
+                </div>
+                <button class="btn" style="width: 100%;" onclick="copyText('014010606144953176')">Copiar CLABE</button>
+                <p style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--muted);">Si necesitas otros datos, solicítalos por WhatsApp.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq">
+        <div class="container" style="max-width: 800px;">
+            <div class="section-header">
+                <i data-lucide="help-circle"></i>
+                <h2>Preguntas Frecuentes</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-trigger">¿Puedo llevar acompañantes adicionales? <i data-lucide="chevron-down"></i></button>
+                    <div class="faq-content">
+                        <p>El cupo es limitado. Los lugares asignados son exclusivamente para los nombres mencionados en la invitación.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger">¿Es un evento para niños? <i data-lucide="chevron-down"></i></button>
+                    <div class="faq-content">
+                        <p>Hemos optado por una celebración solo para adultos. Agradecemos su comprensión.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger">¿A qué hora termina la boda? <i data-lucide="chevron-down"></i></button>
+                    <div class="faq-content">
+                        <p>El evento concluye puntualmente a las 11:00 PM por normativas de ruido del Valle de Guadalupe y el hotel.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger">¿Cómo será el clima? <i data-lucide="chevron-down"></i></button>
+                    <div class="faq-content">
+                        <p>Durante el día es cálido, pero al caer la noche la temperatura baja significativamente (aprox. 12°C). Se recomienda traer abrigo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 4rem 0; background: var(--surface2); text-align: center; border-top: 1px solid var(--line);">
+        <div class="container">
+            <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem;">Tere & Jorge</h2>
+            <a href="https://wa.me/524494361031" target="_blank" style="text-decoration: none; color: var(--text); font-size: 0.9rem;">
+                Contacto WhatsApp <i data-lucide="external-link" style="width: 14px; vertical-align: middle;"></i>
+            </a>
+            <p style="margin-top: 3rem; font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em;">2026 · VALLE DE GUADALUPE</p>
+        </div>
+    </footer>
+
+    <div id="copyToast" class="copy-toast">Copiado al portapapeles</div>
+
+    <script>
+        // Lucide Icons
+        lucide.createIcons();
+
+        // Countdown Logic
+        const targetDate = new Date("May 16, 2026 17:00:00").getTime();
+
+        const updateTimer = () => {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+
+            if (distance < 0) {
+                clearInterval(timerInterval);
+                document.getElementById("timer").innerHTML = "¡LLEGÓ EL DÍA!";
+            }
+        };
+
+        const timerInterval = setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const parent = trigger.parentElement;
+                parent.classList.toggle('active');
+            });
+        });
+
+        // Copy Function
+        function copyText(text) {
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            const toast = document.getElementById('copyToast');
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 2000);
+        }
+    </script>
+</body>
+</html>
